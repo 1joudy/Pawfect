@@ -11,7 +11,7 @@
 | Jana Galal | 16001815 | T9 | janagalal12 |
 | Joudy Ahmed | 16001356 | T6 | 1joudy |
 | Norin Ashraf | 16007765 | T6 | norinashraf |
-| Khaled Elmahdy | 14002824 | T9 | [username] |
+| Khaled Elmahdy | 14002824 | T9 | khaledwelmahdy |
 | Marwan Shalaby | 13002013 | T6 | [username] |
 
 ## 2. The idea
