@@ -54,10 +54,10 @@ Pawfect is a pet adoption web app for people in Egypt who want to rehome a pet o
 
 | Member | Use case |
 |---|---|
-| Jana Galal | 1. Registration and login |
+| Joudy Ahmed | 1. Registration and login |
 | Khaled Elmahdy | 2. Post a pet for adoption |
 | Marwan Shalaby | 3. Manage my pets |
-| Joudy Ahmed | 4. Request to adopt |
+| Jana Galal| 4. Request to adopt |
 | Norin Ashraf | 5. Respond to adoption requests |
 
 ## 5. Data model
