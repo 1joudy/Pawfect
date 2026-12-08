@@ -14,8 +14,10 @@ export default function Navbar() {
     <header className="navbar">
       <Link to="/" className="brand">Pawfect</Link>
       <nav>
+        <Link to="/pets">Browse pets</Link>
         {user ? (
           <>
+            <Link to="/pets/new">Post a pet</Link>
             <span>Hello, {user.name}</span>
             <button onClick={handleLogout}>Log out</button>
           </>
