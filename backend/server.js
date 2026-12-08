@@ -3,6 +3,13 @@ const express = require('express');
 const cors = require('cors');
 const connectDB = require('./db');
 
+// Local development without a backend/.env: keep login working with a throwaway
+// secret. Set JWT_SECRET in backend/.env (from .env.example) for anything real.
+if (!process.env.JWT_SECRET) {
+  process.env.JWT_SECRET = 'pawfect-development-secret-change-me';
+  console.warn('JWT_SECRET not set — using a development default. Create backend/.env from .env.example.');
+}
+
 const app = express();
 app.use(cors());
 app.use(express.json());
