@@ -12,7 +12,8 @@ if (!process.env.JWT_SECRET) {
 
 const app = express();
 app.use(cors());
-app.use(express.json());
+// Room for a pet photo chosen from the user's computer.
+app.use(express.json({ limit: '5mb' }));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

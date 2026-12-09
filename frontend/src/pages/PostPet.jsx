@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { API } from '../config';
 import { useAuth } from '../context/AuthContext';
+import ImagePicker from '../components/ImagePicker';
 
 const SPECIES = ['Cat', 'Dog', 'Bird', 'Rabbit', 'Other'];
 
@@ -128,16 +129,10 @@ export default function PostPet() {
           />
         </label>
 
-        <label>
-          Image link (optional)
-          <input
-            name="imageUrl"
-            type="url"
-            placeholder="https://example.com/simba.jpg"
-            value={form.imageUrl}
-            onChange={handleChange}
-          />
-        </label>
+        <ImagePicker
+          value={form.imageUrl}
+          onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))}
+        />
 
         <div className="form-actions">
           <button type="submit" disabled={saving}>

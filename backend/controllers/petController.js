@@ -37,7 +37,9 @@ function validatePetInput(body) {
   if (imageUrl) {
     // A full web address, or a path inside the app itself (e.g. /pets/simba.jpg).
     const inAppPath = imageUrl.startsWith('/') && !imageUrl.startsWith('//') && imageUrl.length > 1;
-    let ok = inAppPath;
+    // A photo the user chose from their computer.
+    const fromComputer = /^data:image\/(jpeg|png|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(imageUrl);
+    let ok = inAppPath || fromComputer;
     if (!ok) {
       try {
         const parsed = new URL(imageUrl);
@@ -46,7 +48,7 @@ function validatePetInput(body) {
         ok = false;
       }
     }
-    if (!ok) errors.push('The image link must be a full web address starting with http:// or https://.');
+    if (!ok) errors.push('Please choose a photo from your computer, or use a link starting with http:// or https://.');
   }
 
   return errors;

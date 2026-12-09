@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { API } from '../config';
 import { useAuth } from '../context/AuthContext';
+import ImagePicker from '../components/ImagePicker';
 
 const SPECIES = ['Cat', 'Dog', 'Bird', 'Rabbit', 'Other'];
 
@@ -175,17 +176,10 @@ export default function EditPet() {
           />
         </label>
 
-        <label>
-          Image link (optional)
-          {/* A plain text box, so pictures stored in the app can still be edited. */}
-          <input
-            name="imageUrl"
-            type="text"
-            placeholder="https://example.com/simba.jpg"
-            value={form.imageUrl}
-            onChange={handleChange}
-          />
-        </label>
+        <ImagePicker
+          value={form.imageUrl}
+          onChange={(imageUrl) => setForm((current) => ({ ...current, imageUrl }))}
+        />
 
         <div className="form-actions">
           <button type="submit" disabled={saving}>
