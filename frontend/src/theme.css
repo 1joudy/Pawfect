@@ -1,0 +1,129 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap');
+
+:root {
+  --coral: #ff6b4a;
+  --coral-dark: #d94a2b;
+  --sun: #ffc93c;
+  --teal: #1fa89a;
+  --ink: #2b2a33;
+  --cream: #fff7ec;
+}
+
+body {
+  font-family: 'Nunito', Arial, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffe8c7 0, var(--cream) 320px);
+  min-height: 100vh;
+}
+
+h1, h2, h3, .brand { font-family: 'Baloo 2', 'Nunito', sans-serif; }
+
+/* Top bar */
+.navbar {
+  background: linear-gradient(90deg, var(--coral), #ff9a3c);
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1);
+  position: sticky; top: 0; z-index: 10;
+}
+.brand { font-size: 1.6rem; font-weight: 800; }
+.brand::before { content: "🐾 "; }
+.navbar a { font-weight: 700; }
+.navbar a:hover { text-decoration: underline; }
+.navbar button {
+  background: #fff; color: var(--coral-dark);
+  padding: 6px 14px; box-shadow: none;
+}
+
+/* Home page */
+#project-name {
+  font-size: clamp(2.6rem, 9vw, 4.8rem);
+  color: var(--coral);
+  margin: 28px 0 8px;
+}
+#project-name::after { content: " 🐶🐱"; font-size: 0.6em; }
+
+/* Buttons */
+button, .button-link {
+  background: var(--coral);
+  border-radius: 999px;
+  font-weight: 700;
+  box-shadow: 0 3px 0 var(--coral-dark);
+  transition: transform 0.12s;
+}
+button:hover, .button-link:hover { transform: translateY(-2px); }
+button:active, .button-link:active { transform: translateY(1px); box-shadow: none; }
+.button-danger { background: #e0364e; box-shadow: 0 3px 0 #a81f35; }
+.button-plain { background: #ffe9bd; color: var(--ink); box-shadow: 0 3px 0 #f0d28f; }
+
+/* Forms */
+input, textarea, select {
+  font-family: inherit;
+  border: 2px solid #f0d9ae;
+  border-radius: 12px;
+  background: #fff;
+}
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(31, 168, 154, 0.25);
+}
+
+/* Pet cards */
+.pet-card {
+  border: 2px solid #ffe0b0;
+  border-radius: 20px;
+  box-shadow: 0 4px 0 #ffd9a0;
+  transition: transform 0.15s;
+}
+.pet-card:hover { transform: translateY(-6px) rotate(-1deg); }
+.pet-card-img { height: 180px; }
+.pet-detail-img { border-radius: 20px; border: 3px solid #ffe0b0; }
+
+/* Badges and messages */
+.badge { background: #ffe9bd; font-weight: 700; }
+.badge-available { background: #c9f2e6; color: #0d6b5c; }
+.badge-adopted { background: #ffd9e0; color: #a3203a; }
+.error {
+  background: #ffe3e7; padding: 8px 12px;
+  border-radius: 12px; font-weight: 700;
+}
+
+/* Phone */
+@media (max-width: 600px) {
+  main { padding: 12px; }
+  form { max-width: 100%; }
+  .navbar { justify-content: center; }
+  .pet-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pet-card-img { height: 130px; }
+}
+
+/* ---- Sidebar menu on laptops, top bar on phones ---- */
+@media (min-width: 801px) {
+  body { padding-left: 230px; }
+
+  .navbar {
+    position: fixed; top: 0; left: 0; bottom: 0;
+    width: 230px;
+    flex-direction: column; flex-wrap: nowrap;
+    justify-content: flex-start; align-items: stretch;
+    gap: 24px;
+    padding: 24px 16px;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #ff6b4a, #ff9a3c);
+    box-shadow: 3px 0 0 rgba(0, 0, 0, 0.1);
+  }
+
+  .navbar .brand { font-size: 1.8rem; margin: 0; }
+
+  .navbar nav { display: flex; flex-direction: column; gap: 6px; }
+
+  .navbar nav a {
+    display: block; margin: 0;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 1.05rem;
+  }
+  .navbar nav a:hover { background: rgba(255, 255, 255, 0.25); text-decoration: none; }
+
+  .navbar nav span { margin: 14px 0 4px; padding: 0 14px; font-weight: 700; }
+  .navbar nav button { width: 100%; }
+}
