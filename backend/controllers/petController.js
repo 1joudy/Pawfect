@@ -1,5 +1,6 @@
 const mongoose = require('mongoose');
 const Pet = require('../models/Pet');
+const AdoptionRequest = require('../models/AdoptionRequest');
 
 // The allowed values come from the schema, so this file never drifts from the model.
 const SPECIES = Pet.schema.path('species').enumValues;
@@ -134,6 +135,89 @@ exports.getPet = async (req, res) => {
       return res.status(404).json({ message: 'We could not find that pet.' });
     }
     res.json({ pet: withAgeLabel(pet) });
+  } catch (err) {
+    res.status(500).json({ message: readableDbError(err) });
+  }
+};
+
+// --- Use case 3: Manage my pets (Marwan Shalaby) ---
+
+// Finds the pet and makes sure it belongs to the logged-in user.
+async function findOwnPet(req, res) {
+  if (!mongoose.Types.ObjectId.isValid(req.params.id)) {
+    res.status(404).json({ message: 'We could not find that pet.' });
+    return null;
+  }
+  const pet = await Pet.findById(req.params.id);
+  if (!pet) {
+    res.status(404).json({ message: 'We could not find that pet.' });
+    return null;
+  }
+  if (pet.owner.toString() !== String(req.userId)) {
+    res.status(403).json({ message: 'You can only edit or delete pets you posted.' });
+    return null;
+  }
+  return pet;
+}
+
+// Shows all the pets the user has posted, newest first.
+exports.listMyPets = async (req, res) => {
+  if (!mongoose.Types.ObjectId.isValid(req.userId)) {
+    return res.status(401).json({ message: 'Your session is not valid. Please log in again.' });
+  }
+  try {
+    const pets = await Pet.find({ owner: req.userId })
+      .sort({ createdAt: -1 })
+      .populate('owner', OWNER_FIELDS);
+    res.json({ pets: pets.map(withAgeLabel), count: pets.length });
+  } catch (err) {
+    res.status(500).json({ message: readableDbError(err) });
+  }
+};
+
+// Saves the owner's changes to a pet's details.
+exports.updatePet = async (req, res) => {
+  const problems = validatePetInput(req.body);
+  if (problems.length > 0) {
+    return res.status(400).json({ message: problems.join(' ') });
+  }
+
+  try {
+    const pet = await findOwnPet(req, res);
+    if (!pet) return;
+
+    const rawSpecies = req.body.species.trim();
+    pet.name = req.body.name.trim();
+    pet.species = SPECIES.find((s) => s.toLowerCase() === rawSpecies.toLowerCase());
+    // Leaving a field empty removes it.
+    pet.ageYears =
+      req.body.ageYears === undefined ||
+      req.body.ageYears === null ||
+      String(req.body.ageYears).trim() === ''
+        ? undefined
+        : Number(req.body.ageYears);
+    pet.description =
+      typeof req.body.description === 'string' ? req.body.description.trim() || undefined : undefined;
+    pet.imageUrl =
+      typeof req.body.imageUrl === 'string' ? req.body.imageUrl.trim() || undefined : undefined;
+
+    await pet.save();
+    const populated = await pet.populate('owner', OWNER_FIELDS);
+    res.json({ pet: withAgeLabel(populated) });
+  } catch (err) {
+    res.status(400).json({ message: readableDbError(err) });
+  }
+};
+
+// Deletes the owner's pet and any adoption requests for it.
+exports.deletePet = async (req, res) => {
+  try {
+    const pet = await findOwnPet(req, res);
+    if (!pet) return;
+
+    await AdoptionRequest.deleteMany({ pet: pet._id });
+    await pet.deleteOne();
+    res.json({ message: `${pet.name} was deleted.`, id: pet._id });
   } catch (err) {
     res.status(500).json({ message: readableDbError(err) });
   }

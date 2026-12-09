@@ -6,6 +6,8 @@ import Login from './pages/Login';
 import AvailablePets from './pages/AvailablePets';
 import PostPet from './pages/PostPet';
 import PetDetail from './pages/PetDetail';
+import MyPets from './pages/MyPets';
+import EditPet from './pages/EditPet';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -20,6 +22,8 @@ export default function App() {
         <Route path="/pets/new" element={<ProtectedRoute><PostPet /></ProtectedRoute>} />
         <Route path="/pets/:id" element={<PetDetail />} />
         {/* Teammates: add your routes below this line */}
+        <Route path="/my-pets" element={<ProtectedRoute><MyPets /></ProtectedRoute>} />
+        <Route path="/my-pets/:id/edit" element={<ProtectedRoute><EditPet /></ProtectedRoute>} />
       </Routes>
     </>
   );

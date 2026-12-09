@@ -18,6 +18,7 @@ export default function Navbar() {
         {user ? (
           <>
             <Link to="/pets/new">Post a pet</Link>
+            <Link to="/my-pets">My pets</Link>
             <span>Hello, {user.name}</span>
             <button onClick={handleLogout}>Log out</button>
           </>
