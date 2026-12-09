@@ -6,7 +6,7 @@ const router = express.Router();
 
 
 router.post('/', auth, createRequest);
-router.get('/mine', auth, listMyRequests);   // must come BEFORE /:id
+router.get('/mine', auth, listMyRequests);   
 router.delete('/:id', auth, withdrawRequest);
 
 module.exports = router;
