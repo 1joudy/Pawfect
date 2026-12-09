@@ -1,13 +1,37 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { API } from '../config';
-
+import { useAuth } from '../context/AuthContext';
 export default function PetDetail() {
   const { id } = useParams();
   const [pet, setPet] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
+ 
+  const { token, user } = useAuth();
+  const [message, setMessage] = useState('');
+  const [requestError, setRequestError] = useState('');
+  const [requestSent, setRequestSent] = useState(false);
 
+  const handleRequest = async (e) => {
+    e.preventDefault(); 
+    setRequestError('');
+    try {
+      const res = await fetch(`${API}/requests`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`, 
+        },
+        body: JSON.stringify({ petId: id, message }),
+      });
+      const data = await res.json();
+      if (res.ok) setRequestSent(true);
+      else setRequestError(data.message); 
+    } catch {
+      setRequestError('We could not reach the server. Is the backend running?');
+    }
+  };
   useEffect(() => {
     let cancelled = false;
 
@@ -87,6 +111,24 @@ export default function PetDetail() {
             Posted by {pet.owner?.name || 'a Pawfect user'}
             {pet.createdAt ? ` on ${new Date(pet.createdAt).toLocaleDateString()}` : ''}
           </p>
+                    {/* Use case 4: only a logged-in user, on someone else's available pet */}
+          {user && pet.status === 'available' && pet.owner?._id !== user.id && (
+            requestSent ? (
+              <p>Request sent! See it under <Link to="/requests">My requests</Link>.</p>
+            ) : (
+              <form onSubmit={handleRequest} className="pet-form">
+                <label htmlFor="message">Why would you be a good home for {pet.name}?</label>
+                <textarea
+                  id="message"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  rows={3}
+                />
+                <button type="submit">Send adoption request</button>
+                {requestError && <p className="error">{requestError}</p>}
+              </form>
+            )
+          )}
         </div>
       </article>
     </main>
