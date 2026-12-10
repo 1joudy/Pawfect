@@ -9,6 +9,7 @@ import PetDetail from './pages/PetDetail';
 import MyPets from './pages/MyPets';
 import EditPet from './pages/EditPet';
 import MyRequests from './pages/MyRequests';
+import AdoptionRequests from './pages/AdoptionRequests';
 import ProtectedRoute from './components/ProtectedRoute';
 
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
         {/* Teammates: add your routes below this line */}
         <Route path="/my-pets" element={<ProtectedRoute><MyPets /></ProtectedRoute>} />
         <Route path="/my-pets/:id/edit" element={<ProtectedRoute><EditPet /></ProtectedRoute>} />
+        <Route path="/adoption-requests" element={<ProtectedRoute><AdoptionRequests /></ProtectedRoute>} />
         <Route path="/requests" element={<ProtectedRoute><MyRequests /></ProtectedRoute>} />
       </Routes>
     </>

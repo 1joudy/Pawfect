@@ -19,6 +19,7 @@ export default function Navbar() {
           <>
             <Link to="/pets/new">Post a pet</Link>
             <Link to="/my-pets">My pets</Link>
+            <Link to="/adoption-requests">Adoption Requests</Link>
             <Link to="/requests">My requests</Link>
             <span>Hello, {user.name}</span>
             <button onClick={handleLogout}>Log out</button>

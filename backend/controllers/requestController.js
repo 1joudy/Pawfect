@@ -69,3 +69,84 @@ exports.withdrawRequest = async (req, res) => {
     res.status(500).json({ message: 'Something went wrong. Please try again.' });
   }
 };
+
+// Show adoption requests received by the pet owner
+exports.listReceivedRequests = async (req, res) => {
+  try {
+    const pets = await Pet.find({ owner: req.userId }).select('_id');
+
+    const requests = await AdoptionRequest.find({
+      pet: { $in: pets }
+    })
+      .populate('pet', 'name species status imageUrl')
+      .populate('applicant', 'name email')
+      .sort({ createdAt: -1 });
+
+    res.json({ requests });
+  } catch (err) {
+    res.status(500).json({ message: 'Something went wrong.' });
+  }
+};
+
+
+// Accept an adoption request
+exports.acceptRequest = async (req, res) => {
+  try {
+    const request = await AdoptionRequest.findById(req.params.id)
+      .populate('pet');
+
+    if (!request) {
+      return res.status(404).json({ message: 'Request not found.' });
+    }
+
+    if (request.pet.owner.toString() !== req.userId) {
+      return res.status(403).json({ message: 'Not your pet.' });
+    }
+
+    if (request.status !== 'pending') {
+      return res.status(400).json({ message: 'Request already processed.' });
+    }
+
+    if (request.pet.status !== 'available') {
+      return res.status(400).json({ message: 'Pet is not available.' });
+    }
+
+    request.status = 'accepted';
+    await request.save();
+
+    request.pet.status = 'adopted';
+    await request.pet.save();
+
+    res.json({ message: 'Request accepted successfully.', request });
+  } catch (err) {
+    res.status(500).json({ message: 'Something went wrong.' });
+  }
+};
+
+
+// Reject an adoption request
+exports.rejectRequest = async (req, res) => {
+  try {
+    const request = await AdoptionRequest.findById(req.params.id)
+      .populate('pet');
+
+    if (!request) {
+      return res.status(404).json({ message: 'Request not found.' });
+    }
+
+    if (request.pet.owner.toString() !== req.userId) {
+      return res.status(403).json({ message: 'Not your pet.' });
+    }
+
+    if (request.status !== 'pending') {
+      return res.status(400).json({ message: 'Request already processed.' });
+    }
+
+    request.status = 'rejected';
+    await request.save();
+
+    res.json({ message: 'Request rejected successfully.', request });
+  } catch (err) {
+    res.status(500).json({ message: 'Something went wrong.' });
+  }
+};
