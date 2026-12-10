@@ -12,7 +12,7 @@
 | Joudy Ahmed | 16001356 | T6 | 1joudy |
 | Norin Ashraf | 16007765 | T6 | norinashraf |
 | Khaled Elmahdy | 14002824 | T9 | khaledwelmahdy |
-| Marwan Shalaby | 13002013 | T6 | Marwan-hh |
+| Marwan Shalaby | 13002013 | T6 | Marwann-hh |
 
 ## 2. The idea
 
@@ -112,7 +112,7 @@ const adoptionRequestSchema = new mongoose.Schema({
 ```bash
 cd backend
 npm install
-# create backend/.env from backend/.env.example (see the table below)
+# create backend/.env from backend/.env.example 
 npm start
 ```
 
